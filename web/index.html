@@ -262,3 +262,24 @@
   <script type="module" src="./app.js"></script>
 </body>
 </html>
+  <script>
+    // Garante que a splash sai mesmo se o módulo falhar ou demorar
+    setTimeout(function () {
+      var splash = document.getElementById('splash-overlay');
+      if (splash) {
+        splash.style.opacity = '0';
+        splash.style.pointerEvents = 'none';
+        setTimeout(function () { splash.remove(); }, 400);
+      }
+    }, 1500);
+
+    // Mostra na tela se houver erro de importação ou sintaxe no app.js / catalog.js
+    window.addEventListener('error', function (e) {
+      var status = document.querySelector('.splash-status');
+      if (status && e && e.message) {
+        status.textContent = 'Erro: ' + e.message;
+        status.style.color = '#F87171';
+      }
+    });
+  </script>
+  
