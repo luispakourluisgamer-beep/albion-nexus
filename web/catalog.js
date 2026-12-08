@@ -126,4 +126,3 @@ export function resolveIngredientsForCraft(entry, tier = 4, enchantment = 0) {
     };
   });
 }
- 
