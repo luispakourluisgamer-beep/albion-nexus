@@ -1,0 +1,6 @@
+{
+  "name": "Albion Nexus",
+  "description": "Ferramenta completa para jogadores de Albion Online com consulta de mercado em tempo real (AODP), arbitragem entre cidades, calculadora de lucro/ROI, crafting, catálogo de itens e favoritos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

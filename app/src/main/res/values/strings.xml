@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Albion Nexus</string>
+    <string name="nav_market">Mercado</string>
+    <string name="nav_opportunities">Oportunidades</string>
+    <string name="nav_calculators">Calculadoras</string>
+    <string name="nav_items">Itens</string>
+    <string name="nav_favorites">Favoritos</string>
+</resources>

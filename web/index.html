@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090D16" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="ALBION NEXUS — Mercado em tempo real entre 6 cidades reais, arbitragem, calculadora de lucro, crafting e catálogo oficial para Albion Online." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Albion Nexus" />
+
+  <title>ALBION NEXUS — Crônicas de Mercado &amp; Forja</title>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Animated Splash Screen matching Android AlbionSplashOverlay -->
+  <div id="splash-overlay" class="splash-overlay" role="dialog" aria-label="Tela de abertura Albion Nexus">
+    <div class="splash-banner-bg" aria-hidden="true"></div>
+    <div class="splash-radial-vignette" aria-hidden="true"></div>
+    <div class="splash-content">
+      <div class="splash-crest-wrap">
+        <svg class="nexus-crest-svg crest-lg" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="shieldFillSplash" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1A2336" />
+              <stop offset="52%" stop-color="#090D16" />
+              <stop offset="100%" stop-color="#172B4D" />
+            </linearGradient>
+            <linearGradient id="goldBevelSplash" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FBBF24" />
+              <stop offset="55%" stop-color="#F5B041" />
+              <stop offset="100%" stop-color="#9A6717" />
+            </linearGradient>
+            <linearGradient id="sapphireCoreSplash" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#22D3EE" />
+              <stop offset="50%" stop-color="#3B82F6" />
+              <stop offset="100%" stop-color="#172B4D" />
+            </linearGradient>
+          </defs>
+          <g class="crest-rune-ring">
+            <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(245,176,65,0.28)" stroke-width="1.5" stroke-dasharray="4 10" />
+          </g>
+          <polygon points="60,8 97,27 105,63 88,97 60,112 32,97 15,63 23,27" fill="url(#shieldFillSplash)" stroke="url(#goldBevelSplash)" stroke-width="4.5" stroke-linejoin="round" />
+          <line x1="31" y1="60" x2="89" y2="60" stroke="rgba(245,176,65,0.68)" stroke-width="3.2" stroke-linecap="round" />
+          <line x1="60" y1="25" x2="60" y2="95" stroke="rgba(245,176,65,0.68)" stroke-width="3.2" stroke-linecap="round" />
+          <polygon points="60,31 83,60 60,89 37,60" fill="url(#sapphireCoreSplash)" stroke="#FBBF24" stroke-width="2.6" />
+          <polygon points="60,48 70,60 60,72 50,60" fill="#FBBF24" />
+        </svg>
+      </div>
+      <h1 class="wordmark wordmark-xl">ALBION <span>NEXUS</span></h1>
+      <div class="medieval-divider" aria-hidden="true">
+        <span></span><i></i><span></span>
+      </div>
+      <p class="splash-subtitle">CRÔNICAS DE MERCADO &amp; FORJA</p>
+      <div class="splash-progress-track">
+        <div class="splash-progress-bar"></div>
+      </div>
+      <p class="splash-status">Sincronizando mercados reais...</p>
+    </div>
+  </div>
+
+  <!-- Application Shell -->
+  <div class="app-shell">
+    <!-- Top Header Bar -->
+    <header class="nexus-topbar">
+      <div class="topbar-inner">
+        <div class="brand-lockup">
+          <svg class="nexus-crest-svg crest-sm" viewBox="0 0 120 120" aria-hidden="true">
+            <polygon points="60,8 97,27 105,63 88,97 60,112 32,97 15,63 23,27" fill="#111827" stroke="#FBBF24" stroke-width="5.5" stroke-linejoin="round" />
+            <polygon points="60,31 83,60 60,89 37,60" fill="#3B82F6" stroke="#FBBF24" stroke-width="3" />
+            <polygon points="60,49 69,60 60,71 51,60" fill="#FBBF24" />
+          </svg>
+          <div>
+            <div class="wordmark wordmark-md">ALBION <span>NEXUS</span></div>
+            <div class="brand-tagline">Dados reais · Albion Data Project</div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div id="gold-ticker-pill" class="gold-pill" title="Cotação do Ouro (Albion Data Project)">
+            <span class="gold-dot"></span>
+            <span class="gold-label">Ouro</span>
+            <strong id="gold-price-value" class="mono">—</strong>
+          </div>
+
+          <button id="pwa-install-btn" type="button" class="install-btn hidden" title="Instalar como aplicativo PWA">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12" />
+              <path d="m7 10 5 5 5-5" />
+              <path d="M5 20h14" />
+            </svg>
+            <span>Instalar App</span>
+          </button>
+
+          <button id="server-picker-btn" type="button" class="server-pill" aria-haspopup="dialog" aria-controls="server-modal">
+            <span class="server-live-dot"></span>
+            <span id="server-pill-name">Americas</span>
+            <span id="server-pill-tag" class="server-tag">US / SA</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="topbar-gold-line" aria-hidden="true"></div>
+    </header>
+
+    <!-- Main Body with Responsive Rail + Content Viewport -->
+    <div class="workspace-frame">
+      <!-- Desktop / Tablet Side Rail (shown >= 860px) -->
+      <aside class="nexus-rail" aria-label="Navegação principal">
+        <nav class="rail-nav">
+          <button type="button" class="nav-btn active" data-tab="market">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>
+            </span>
+            <span class="nav-label">Mercado</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="opportunities">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            </span>
+            <span class="nav-label">Ofertas</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="calculators">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
+            </span>
+            <span class="nav-label">Calcular</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="items">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            </span>
+            <span class="nav-label">Itens</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="favorites">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span id="fav-badge-rail" class="nav-badge hidden">0</span>
+            </span>
+            <span class="nav-label">Favoritos</span>
+          </button>
+        </nav>
+
+        <div class="rail-footer-card">
+          <div class="rail-footer-title">API Oficial AODP v2</div>
+          <p class="rail-footer-text">Preços reais das 6 cidades reais. Zero valores fictícios.</p>
+        </div>
+      </aside>
+
+      <!-- Active Tab Viewport -->
+      <main id="main-content" class="main-content">
+        <!-- TAB 1: MERCADO -->
+        <section id="tab-market" class="tab-panel active" aria-label="Mercado">
+          <div id="market-view"></div>
+        </section>
+
+        <!-- TAB 2: OFERTAS (OPORTUNIDADES) -->
+        <section id="tab-opportunities" class="tab-panel" aria-label="Oportunidades">
+          <div id="opportunities-view"></div>
+        </section>
+
+        <!-- TAB 3: CALCULADORAS (LUCRO & CRAFTING) -->
+        <section id="tab-calculators" class="tab-panel" aria-label="Calculadoras">
+          <div id="calculators-view"></div>
+        </section>
+
+        <!-- TAB 4: CATÁLOGO DE ITENS -->
+        <section id="tab-items" class="tab-panel" aria-label="Catálogo de Itens">
+          <div id="items-view"></div>
+        </section>
+
+        <!-- TAB 5: FAVORITOS -->
+        <section id="tab-favorites" class="tab-panel" aria-label="Favoritos">
+          <div id="favorites-view"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation Dock (shown < 860px) -->
+    <nav class="nexus-bottom-bar" aria-label="Menu inferior">
+      <div class="bottom-bar-hairline" aria-hidden="true"></div>
+      <div class="bottom-bar-inner">
+        <button type="button" class="nav-btn active" data-tab="market">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>
+          </span>
+          <span class="nav-label">Mercado</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="opportunities">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          </span>
+          <span class="nav-label">Ofertas</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="calculators">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
+          </span>
+          <span class="nav-label">Calcular</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="items">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </span>
+          <span class="nav-label">Itens</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="favorites">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span id="fav-badge-bottom" class="nav-badge hidden">0</span>
+          </span>
+          <span class="nav-label">Favoritos</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Server Selector Modal -->
+  <div id="server-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="server-modal-title">
+    <div class="modal-sheet medieval-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="server-modal-title" class="modal-title">Selecionar Servidor Oficial</h2>
+          <p class="modal-subtitle">Consultas diretas à API Albion Online Data Project</p>
+        </div>
+        <button type="button" class="icon-close-btn" data-close-modal="server-modal" aria-label="Fechar">✕</button>
+      </div>
+      <div id="server-options-list" class="server-list"></div>
+    </div>
+  </div>
+
+  <!-- Crafting Recipe Picker Modal -->
+  <div id="recipe-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="recipe-modal-title">
+    <div class="modal-sheet modal-sheet-lg medieval-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="recipe-modal-title" class="modal-title">Escolher Receita de Crafting</h2>
+          <p class="modal-subtitle">Selecione arma, armadura ou recurso refinado</p>
+        </div>
+        <button type="button" class="icon-close-btn" data-close-modal="recipe-modal" aria-label="Fechar">✕</button>
+      </div>
+      <input id="recipe-modal-search" type="search" class="nexus-input" placeholder="Filtrar receita por nome ou ID..." />
+      <div id="recipe-modal-list" class="recipe-list"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="nexus-toast" class="nexus-toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
