@@ -761,4 +761,35 @@ export function displayNamePt(entryOrBaseId, tier = 4, enchantment = 0) {
   const entry = typeof entryOrBaseId === 'string' ? findByBaseId(entryOrBaseId) : entryOrBaseId;
   const baseName = entry?.namePt || String(entryOrBaseId || '');
   const tierShort = TIER_SHORT_NAMES_PT[tier] || `T${tier}`;
-  const enchSuffix = enchantment > 0 ? ` .${enchantmen
+  const enchSuffix = enchantment > 0 ? ` .${enchantment}` : '';
+  return `${baseName} ${tierShort}${enchSuffix}`.trim();
+}
+
+export function resolveDisplayNamePt(fullIdOrEntry, tier = 4, enchantment = 0) {
+  return displayNamePt(fullIdOrEntry, tier, enchantment);
+}
+
+export function renderIconUrl(itemId, quality = 1) {
+  const q = clamp(Number(quality) || 1, 1, 5);
+  return `https://render.albiononline.com/v1/item/${encodeURIComponent(itemId)}.png?quality=${q}`;
+}
+
+export function getCraftableItems() {
+  return CATALOG_ITEMS.filter((entry) => Boolean(entry.craftingRecipe));
+}
+
+export function resolveIngredientsForCraft(entry, tier = 4, enchantment = 0) {
+  if (!entry?.craftingRecipe?.ingredients) return [];
+  return entry.craftingRecipe.ingredients.map((ing) => {
+    const ingTier = ing.usesSameTier ? tier : 4;
+    const ingEnch = ing.usesSameTier ? enchantment : 0;
+    const matItem = findByBaseId(ing.materialBaseId);
+    return {
+      ...ing,
+      tier: ingTier,
+      enchantment: ingEnch,
+      fullId: buildFullId(ing.materialBaseId, ingTier, ingEnch),
+      namePt: displayNamePt(matItem || ing.materialBaseId, ingTier, ingEnch),
+    };
+  });
+}
