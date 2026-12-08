@@ -631,5 +631,7 @@ async function fetchBatchPrices(server, itemIds, quality = 1) {
   return result;
 }
 
-function buildOpportunityCandidates(scope, tier) {
-  
+function buildOpportunityCandidates() {
+  return [];
+}
+
