@@ -258,28 +258,52 @@
 
   <!-- Toast Notification -->
   <div id="nexus-toast" class="nexus-toast hidden" role="status" aria-live="polite"></div>
+  <script>
+    (function () {
+      function showErr(msg) {
+        var el = document.getElementById('nexus-diag-err');
+        if (!el) {
+          el = document.createElement('div');
+          el.id = 'nexus-diag-err';
+          el.style.cssText = 'margin:12px;padding:12px;border-radius:10px;background:#3b1118;color:#fca5a5;font-size:13px;border:1px solid #ef4444;word-break:break-word;';
+          var main = document.getElementById('main-content');
+          if (main) main.prepend(el);
+        }
+        el.textContent = 'Detalhe técnico: ' + msg;
+      }
 
+      window.addEventListener('error', function (e) {
+        if (e && e.message) showErr(e.message + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : ''));
+      });
+
+      window.addEventListener('unhandledrejection', function (e) {
+        if (e && e.reason) showErr(e.reason.message || String(e.reason));
+      });
+
+      setTimeout(function () {
+        var splash = document.getElementById('splash-overlay');
+        if (splash) {
+          splash.style.opacity = '0';
+          splash.style.pointerEvents = 'none';
+          setTimeout(function () { splash.remove(); }, 350);
+        }
+      }, 1200);
+
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-tab]');
+        if (!btn) return;
+        var tab = btn.getAttribute('data-tab');
+        document.querySelectorAll('.nav-btn[data-tab]').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-tab') === tab);
+        });
+        document.querySelectorAll('.tab-panel').forEach(function (p) {
+          p.classList.toggle('active', p.id === 'tab-' + tab);
+        });
+      });
+    })();
+            </script>
+  
   <script type="module" src="./app.js"></script>
 </body>
 </html>
-  <script>
-    // Garante que a splash sai mesmo se o módulo falhar ou demorar
-    setTimeout(function () {
-      var splash = document.getElementById('splash-overlay');
-      if (splash) {
-        splash.style.opacity = '0';
-        splash.style.pointerEvents = 'none';
-        setTimeout(function () { splash.remove(); }, 400);
-      }
-    }, 1500);
-
-    // Mostra na tela se houver erro de importação ou sintaxe no app.js / catalog.js
-    window.addEventListener('error', function (e) {
-      var status = document.querySelector('.splash-status');
-      if (status && e && e.message) {
-        status.textContent = 'Erro: ' + e.message;
-        status.style.color = '#F87171';
-      }
-    });
-  </script>
   
