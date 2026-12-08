@@ -1114,7 +1114,7 @@ function renderMarketTab() {
         </div>
 
         <div class="search-bar-row">
-          <input id="market-search-input" type="search" class="nexus-input" value="${escapeHtml(m.searchQuery)}" placeholder="Pesquisar item em português ou ID oficial (ex: T4_BAG, Bolsa, Espada)..." />
+          <input id="market-search-input" type="search" class="nexus-input" value="${escapeHtml(m.searchQuery)}" placeholder="Buscar item em PT ou ID (ex: T4_BAG, Bolsa)..." />
           <span id="market-lookup-btn-slot">${looksLikeCustomId ? `<button type="button" class="btn btn-gold btn-sm" id="market-lookup-id-btn">Consultar ID</button>` : ''}</span>
         </div>
 
