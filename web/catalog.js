@@ -728,4 +728,37 @@ export const CATALOG_ITEMS = [
     maxTier: 4,
     supportsQuality: false,
   }),
-      
+];
+
+export function clamp(val, min, max) {
+  return Math.min(Math.max(val, min), max);
+}
+
+export function findByBaseId(baseId) {
+  return CATALOG_ITEMS.find((entry) => entry.baseId === baseId) || null;
+}
+
+export function buildFullId(baseId, tier = 4, enchantment = 0) {
+  const normalizedBase = String(baseId || '').replace(/^T\d+_/, '');
+  const t = clamp(Number(tier) || 4, 2, 8);
+  const e = clamp(Number(enchantment) || 0, 0, 4);
+  const suffix = e > 0 ? `@${e}` : '';
+  return `T${t}_${normalizedBase}${suffix}`;
+}
+
+export function findByFullId(fullId) {
+  if (!fullId) return null;
+  const clean = String(fullId).split('@')[0];
+  const baseNormalized = clean.replace(/^T\d+_/, '');
+  return (
+    CATALOG_ITEMS.find(
+      (entry) => entry.baseId === clean || entry.baseId.replace(/^T\d+_/, '') === baseNormalized
+    ) || null
+  );
+}
+
+export function displayNamePt(entryOrBaseId, tier = 4, enchantment = 0) {
+  const entry = typeof entryOrBaseId === 'string' ? findByBaseId(entryOrBaseId) : entryOrBaseId;
+  const baseName = entry?.namePt || String(entryOrBaseId || '');
+  const tierShort = TIER_SHORT_NAMES_PT[tier] || `T${tier}`;
+  const enchSuffix = enchantment > 0 ? ` .${enchantmen
