@@ -1,4 +1,4 @@
-const CACHE_NAME = 'albion-nexus-shell-v1';
+const CACHE_NAME = 'albion-nexus-shell-v2';
 
 const APP_SHELL_ASSETS = [
   './',
@@ -14,7 +14,15 @@ const APP_SHELL_ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL_ASSETS))
+    caches.open(CACHE_NAME).then(async (cache) => {
+      for (const asset of APP_SHELL_ASSETS) {
+        try {
+          await cache.add(asset);
+        } catch {
+          // Ignora asset em falta para não bloquear a instalação do SW
+        }
+      }
+    })
   );
   self.skipWaiting();
 });
@@ -38,7 +46,6 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
 
-  // Never cache live market API responses in SW (managed transparently via Indexed/localStorage snapshot cache)
   if (
     url.pathname.startsWith('/api/aodp/') ||
     url.hostname.includes('albion-online-data.com') ||
@@ -48,7 +55,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin app shell: network-first for HTML, cache-first for static assets
   if (url.origin === self.location.origin) {
     if (req.mode === 'navigate') {
       event.respondWith(
