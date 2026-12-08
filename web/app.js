@@ -2364,7 +2364,6 @@ function setupEventListeners() {
 // PWA Install & Service Worker + Splash
 // =========================================================================
 function initPwaAndSplash() {
-  // Splash auto-dismiss + click dismiss
   const splash = document.getElementById('splash-overlay');
   const dismissSplash = () => {
     if (!splash || splash.classList.contains('fade-out')) return;
@@ -2374,12 +2373,10 @@ function initPwaAndSplash() {
   splash?.addEventListener('click', dismissSplash);
   setTimeout(dismissSplash, 1450);
 
-  // Register Service Worker when served over HTTP(S)
   if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
 
-  // Handle Chromium / Android / Desktop PWA Install Prompt
   let deferredPrompt = null;
   const installBtn = document.getElementById('pwa-install-btn');
   window.addEventListener('beforeinstallprompt', (e) => {
@@ -2405,19 +2402,24 @@ function initPwaAndSplash() {
   });
 }
 
-// =========================================================================
-// Boot
-// =========================================================================
+function safeRun(fn) {
+  try {
+    fn();
+  } catch (err) {
+    console.error('Albion Nexus init error:', err);
+  }
+}
+
 function init() {
-  initPwaAndSplash();
-  setupEventListeners();
-  updateFavBadges();
-  renderTopBar();
-  renderMarketTab();
-  renderOpportunitiesTab();
-  renderCalculatorsTab();
-  renderItemsTab();
-  renderFavoritesTab();
+  safeRun(initPwaAndSplash);
+  safeRun(setupEventListeners);
+  safeRun(updateFavBadges);
+  safeRun(renderTopBar);
+  safeRun(renderMarketTab);
+  safeRun(renderOpportunitiesTab);
+  safeRun(renderCalculatorsTab);
+  safeRun(renderItemsTab);
+  safeRun(renderFavoritesTab);
 
   refreshGoldPrice();
   fetchMarketComparison();
