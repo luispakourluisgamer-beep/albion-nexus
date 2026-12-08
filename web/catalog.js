@@ -29,7 +29,7 @@ export const ALBION_CITIES = [
     displayName: 'Bridgewatch',
     shortCode: 'BW',
     color: '#E5A93C',
-    craftBonusPt: 'Pedra, Bestas, Adagas, Maldição',
+    craftBonusPt: 'Pedra, Bestas, Adagas, Maldicao',
   },
   {
     id: 'MARTLOCK',
@@ -45,7 +45,7 @@ export const ALBION_CITIES = [
     displayName: 'Thetford',
     shortCode: 'TF',
     color: '#A855F7',
-    craftBonusPt: 'Minério, Maças, Cajados de Fogo',
+    craftBonusPt: 'Minerio, Macas, Cajados de Fogo',
   },
   {
     id: 'FORT_STERLING',
@@ -53,7 +53,7 @@ export const ALBION_CITIES = [
     displayName: 'Fort Sterling',
     shortCode: 'FS',
     color: '#38BDF8',
-    craftBonusPt: 'Madeira, Martelos, Lanças, Sagrado',
+    craftBonusPt: 'Madeira, Martelos, Lancas, Sagrado',
   },
   {
     id: 'LYMHURST',
@@ -69,7 +69,7 @@ export const ALBION_CITIES = [
     displayName: 'Caerleon',
     shortCode: 'CL',
     color: '#EF4444',
-    craftBonusPt: 'Alimentos, Poções, Ferramentas',
+    craftBonusPt: 'Alimentos, Pocoes, Ferramentas',
   },
 ];
 
@@ -77,7 +77,7 @@ export const ITEM_CATEGORIES = {
   WEAPONS: { id: 'WEAPONS', labelPt: 'Armas' },
   ARMORS: { id: 'ARMORS', labelPt: 'Armaduras' },
   RESOURCES: { id: 'RESOURCES', labelPt: 'Recursos' },
-  CONSUMABLES: { id: 'CONSUMABLES', labelPt: 'Consumíveis' },
+  CONSUMABLES: { id: 'CONSUMABLES', labelPt: 'Consumiveis' },
 };
 
 export const TIER_NAMES_PT = {
@@ -86,8 +86,8 @@ export const TIER_NAMES_PT = {
   4: 'Adepto (T4)',
   5: 'Perito (T5)',
   6: 'Mestre (T6)',
-  7: 'Grão-Mestre (T7)',
-  8: 'Ancião (T8)',
+  7: 'Grao-Mestre (T7)',
+  8: 'Anciao (T8)',
 };
 
 export const TIER_SHORT_NAMES_PT = {
@@ -96,8 +96,8 @@ export const TIER_SHORT_NAMES_PT = {
   4: 'do Adepto',
   5: 'do Perito',
   6: 'do Mestre',
-  7: 'do Grão-Mestre',
-  8: 'do Ancião',
+  7: 'do Grao-Mestre',
+  8: 'do Anciao',
 };
 
 export const QUALITY_NAMES_PT = {
@@ -133,7 +133,6 @@ function item(def) {
 }
 
 export const CATALOG_ITEMS = [
-  // ARMAS - ESPADAS
   item({
     baseId: 'T4_MAIN_SWORD',
     namePt: 'Espada Larga',
@@ -186,8 +185,6 @@ export const CATALOG_ITEMS = [
       bonusCity: 'LYMHURST',
     },
   }),
-
-  // ARMAS - MACHADOS
   item({
     baseId: 'T4_MAIN_AXE',
     namePt: 'Machado de Guerra',
@@ -203,7 +200,7 @@ export const CATALOG_ITEMS = [
   }),
   item({
     baseId: 'T4_2H_AXE',
-    namePt: 'Machadão',
+    namePt: 'Machadao',
     category: 'WEAPONS',
     subCategoryPt: 'Machados',
     craftingRecipe: {
@@ -227,8 +224,6 @@ export const CATALOG_ITEMS = [
       bonusCity: 'MARTLOCK',
     },
   }),
-
-  // ARMAS - ARCOS
   item({
     baseId: 'T4_2H_BOW',
     namePt: 'Arco',
@@ -259,8 +254,6 @@ export const CATALOG_ITEMS = [
       bonusCity: 'LYMHURST',
     },
   }),
-
-  // ARMAS - BESTAS
   item({
     baseId: 'T4_MAIN_1HCROSSBOW',
     namePt: 'Besta Leve',
@@ -287,8 +280,6 @@ export const CATALOG_ITEMS = [
       bonusCity: 'BRIDGEWATCH',
     },
   }),
-
-  // ARMAS - ADAGAS
   item({
     baseId: 'T4_MAIN_DAGGER',
     namePt: 'Adaga',
@@ -315,13 +306,11 @@ export const CATALOG_ITEMS = [
       bonusCity: 'BRIDGEWATCH',
     },
   }),
-
-  // ARMAS - LANÇAS E MARTELOS
   item({
     baseId: 'T4_MAIN_SPEAR',
-    namePt: 'Lança',
+    namePt: 'Lanca',
     category: 'WEAPONS',
-    subCategoryPt: 'Lanças',
+    subCategoryPt: 'Lancas',
     craftingRecipe: {
       ingredients: [
         { materialBaseId: 'T4_PLANKS', quantity: 16, usesSameTier: true },
@@ -343,13 +332,11 @@ export const CATALOG_ITEMS = [
       bonusCity: 'FORT_STERLING',
     },
   }),
-
-  // ARMAS - CAJADOS
   item({
     baseId: 'T4_MAIN_FIRESTAFF',
     namePt: 'Cajado de Fogo',
     category: 'WEAPONS',
-    subCategoryPt: 'Cajados Mágicos',
+    subCategoryPt: 'Cajados Magicos',
     craftingRecipe: {
       ingredients: [
         { materialBaseId: 'T4_PLANKS', quantity: 16, usesSameTier: true },
@@ -362,7 +349,7 @@ export const CATALOG_ITEMS = [
     baseId: 'T4_MAIN_FROSTSTAFF',
     namePt: 'Cajado de Gelo',
     category: 'WEAPONS',
-    subCategoryPt: 'Cajados Mágicos',
+    subCategoryPt: 'Cajados Magicos',
     craftingRecipe: {
       ingredients: [
         { materialBaseId: 'T4_PLANKS', quantity: 16, usesSameTier: true },
@@ -399,9 +386,9 @@ export const CATALOG_ITEMS = [
   }),
   item({
     baseId: 'T4_MAIN_CURSEDSTAFF',
-    namePt: 'Cajado Amaldiçoado',
+    namePt: 'Cajado Amaldicoado',
     category: 'WEAPONS',
-    subCategoryPt: 'Cajados Mágicos',
+    subCategoryPt: 'Cajados Magicos',
     craftingRecipe: {
       ingredients: [
         { materialBaseId: 'T4_PLANKS', quantity: 16, usesSameTier: true },
@@ -414,7 +401,7 @@ export const CATALOG_ITEMS = [
     baseId: 'T4_MAIN_ARCANESTAFF',
     namePt: 'Cajado Arcano',
     category: 'WEAPONS',
-    subCategoryPt: 'Cajados Mágicos',
+    subCategoryPt: 'Cajados Magicos',
     craftingRecipe: {
       ingredients: [
         { materialBaseId: 'T4_PLANKS', quantity: 16, usesSameTier: true },
@@ -423,8 +410,6 @@ export const CATALOG_ITEMS = [
       bonusCity: 'LYMHURST',
     },
   }),
-
-  // ARMADURAS & ACESSÓRIOS
   item({
     baseId: 'T4_BAG',
     namePt: 'Bolsa',
@@ -455,7 +440,7 @@ export const CATALOG_ITEMS = [
     baseId: 'T4_OFF_SHIELD',
     namePt: 'Escudo',
     category: 'ARMORS',
-    subCategoryPt: 'Mão Secundária',
+    subCategoryPt: 'Mao Secundaria',
     craftingRecipe: {
       ingredients: [
         { materialBaseId: 'T4_PLANKS', quantity: 4, usesSameTier: true },
@@ -468,7 +453,7 @@ export const CATALOG_ITEMS = [
     baseId: 'T4_OFF_TORCH',
     namePt: 'Tocha',
     category: 'ARMORS',
-    subCategoryPt: 'Mão Secundária',
+    subCategoryPt: 'Mao Secundaria',
     craftingRecipe: {
       ingredients: [
         { materialBaseId: 'T4_PLANKS', quantity: 4, usesSameTier: true },
@@ -509,7 +494,7 @@ export const CATALOG_ITEMS = [
   }),
   item({
     baseId: 'T4_ARMOR_PLATE_SET3',
-    namePt: 'Armadura de Guardião',
+    namePt: 'Armadura de Guardiao',
     category: 'ARMORS',
     subCategoryPt: 'Placa',
     craftingRecipe: {
@@ -519,7 +504,7 @@ export const CATALOG_ITEMS = [
   }),
   item({
     baseId: 'T4_HEAD_LEATHER_SET1',
-    namePt: 'Capuz de Mercenário',
+    namePt: 'Capuz de Mercenario',
     category: 'ARMORS',
     subCategoryPt: 'Couro',
     craftingRecipe: {
@@ -529,7 +514,7 @@ export const CATALOG_ITEMS = [
   }),
   item({
     baseId: 'T4_ARMOR_LEATHER_SET1',
-    namePt: 'Casaco de Mercenário',
+    namePt: 'Casaco de Mercenario',
     category: 'ARMORS',
     subCategoryPt: 'Couro',
     craftingRecipe: {
@@ -539,7 +524,7 @@ export const CATALOG_ITEMS = [
   }),
   item({
     baseId: 'T4_HEAD_LEATHER_SET2',
-    namePt: 'Capuz de Caçador',
+    namePt: 'Capuz de Cacador',
     category: 'ARMORS',
     subCategoryPt: 'Couro',
     craftingRecipe: {
@@ -549,7 +534,7 @@ export const CATALOG_ITEMS = [
   }),
   item({
     baseId: 'T4_ARMOR_LEATHER_SET2',
-    namePt: 'Casaco de Caçador',
+    namePt: 'Casaco de Cacador',
     category: 'ARMORS',
     subCategoryPt: 'Couro',
     craftingRecipe: {
@@ -559,7 +544,7 @@ export const CATALOG_ITEMS = [
   }),
   item({
     baseId: 'T4_SHOES_LEATHER_SET2',
-    namePt: 'Sapatos de Caçador',
+    namePt: 'Sapatos de Cacador',
     category: 'ARMORS',
     subCategoryPt: 'Couro',
     craftingRecipe: {
@@ -589,7 +574,7 @@ export const CATALOG_ITEMS = [
   }),
   item({
     baseId: 'T4_ARMOR_CLOTH_SET2',
-    namePt: 'Robe de Clérigo',
+    namePt: 'Robe de Clerigo',
     category: 'ARMORS',
     subCategoryPt: 'Tecido',
     craftingRecipe: {
@@ -599,7 +584,7 @@ export const CATALOG_ITEMS = [
   }),
   item({
     baseId: 'T4_SHOES_CLOTH_SET2',
-    namePt: 'Sandálias de Clérigo',
+    namePt: 'Sandalias de Clerigo',
     category: 'ARMORS',
     subCategoryPt: 'Tecido',
     craftingRecipe: {
@@ -617,11 +602,9 @@ export const CATALOG_ITEMS = [
       bonusCity: null,
     },
   }),
-
-  // RECURSOS
   item({
     baseId: 'T4_ORE',
-    namePt: 'Minério',
+    namePt: 'Minerio',
     category: 'RESOURCES',
     subCategoryPt: 'Bruto',
     minTier: 3,
@@ -646,7 +629,7 @@ export const CATALOG_ITEMS = [
   }),
   item({
     baseId: 'T4_PLANKS',
-    namePt: 'Tábuas',
+    namePt: 'Tabuas',
     category: 'RESOURCES',
     subCategoryPt: 'Refinado',
     minTier: 3,
@@ -706,13 +689,11 @@ export const CATALOG_ITEMS = [
     supportsQuality: false,
     craftingRecipe: refiningRecipe('T4_ROCK', 'T4_STONEBLOCK', 'BRIDGEWATCH'),
   }),
-
-  // CONSUMÍVEIS
   item({
     baseId: 'T6_POTION_HEAL',
-    namePt: 'Poção de Cura Maior',
+    namePt: 'Pocao de Cura Maior',
     category: 'CONSUMABLES',
-    subCategoryPt: 'Poções',
+    subCategoryPt: 'Pocoes',
     defaultTier: 6,
     minTier: 6,
     maxTier: 6,
@@ -720,9 +701,9 @@ export const CATALOG_ITEMS = [
   }),
   item({
     baseId: 'T4_POTION_HEAL',
-    namePt: 'Poção de Cura',
+    namePt: 'Pocao de Cura',
     category: 'CONSUMABLES',
-    subCategoryPt: 'Poções',
+    subCategoryPt: 'Pocoes',
     defaultTier: 4,
     minTier: 4,
     maxTier: 4,
@@ -769,27 +750,4 @@ export function resolveDisplayNamePt(fullIdOrEntry, tier = 4, enchantment = 0) {
   return displayNamePt(fullIdOrEntry, tier, enchantment);
 }
 
-export function renderIconUrl(itemId, quality = 1) {
-  const q = clamp(Number(quality) || 1, 1, 5);
-  return `https://render.albiononline.com/v1/item/${encodeURIComponent(itemId)}.png?quality=${q}`;
-}
-
-export function getCraftableItems() {
-  return CATALOG_ITEMS.filter((entry) => Boolean(entry.craftingRecipe));
-}
-
-export function resolveIngredientsForCraft(entry, tier = 4, enchantment = 0) {
-  if (!entry?.craftingRecipe?.ingredients) return [];
-  return entry.craftingRecipe.ingredients.map((ing) => {
-    const ingTier = ing.usesSameTier ? tier : 4;
-    const ingEnch = ing.usesSameTier ? enchantment : 0;
-    const matItem = findByBaseId(ing.materialBaseId);
-    return {
-      ...ing,
-      tier: ingTier,
-      enchantment: ingEnch,
-      fullId: buildFullId(ing.materialBaseId, ingTier, ingEnch),
-      namePt: displayNamePt(matItem || ing.materialBaseId, ingTier, ingEnch),
-    };
-  });
-}
+export fun
