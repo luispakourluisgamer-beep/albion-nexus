@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Albion Nexus</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700&family=Alegreya+Sans:wght@400;700&display=swap">
+  <link rel="stylesheet" href="./styles.css?v=1.1.0">
+</head>
+<body>
+  <header>
+    <h1>Albion Nexus</h1>
+    <div class="gold">Ouro <strong id="gold">—</strong></div>
+  </header>
+  <nav id="tabs">
+    <button data-tab="market">Mercado</button>
+    <button data-tab="offers">Ofertas</button>
+    <button data-tab="craft">Calcular</button>
+    <button data-tab="items">Itens</button>
+    <button data-tab="favorites">Favoritos</button>
+  </nav>
+  <main>
+    <section id="filters">
+      <label>Servidor<select id="server"></select></label>
+      <label>Cidade<select id="city"></select></label>
+      <label>Categoria<select id="category"></select></label>
+      <label>Tier<select id="tier"></select></label>
+      <label>Encantamento<select id="enchant"></select></label>
+      <label>Qualidade<select id="quality"></select></label>
+      <label class="wide">Pesquisar<input id="search" type="search" placeholder="Nome ou ID do item"></label>
+      <button id="refresh" class="wide primary">Atualizar preços</button>
+    </section>
+    <p id="status" role="status"></p>
+    <section id="view"></section>
+  </main>
+  <noscript>Ative o JavaScript para usar a Albion Nexus.</noscript>
+  <script type="module" src="./app.js?v=1.1.0"></script>
+</body>
+</html>
